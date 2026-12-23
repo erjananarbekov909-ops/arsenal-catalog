@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сравнение — ARSENAL</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/collection.css">
+</head>
+<body data-page="compare">
+  <header class="bar">
+    <a href="index.html" class="brand-logo" id="logoLink">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="12" y1="2" x2="12" y2="6"></line>
+            <line x1="12" y1="18" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="6" y2="12"></line>
+            <line x1="18" y1="12" x2="22" y2="12"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">ARSENAL</span>
+          <span class="brand-subtitle">Оружейный дом</span>
+        </div>
+      </a>
+
+      
+    <nav aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="compare.html">Сравнение <b id="count">0</b></a>
+    </nav>
+    <button class="action" data-open-modal aria-haspopup="dialog">Консультация</button>
+  </header>
+  <main class="collection">
+    <div class="eyebrow">ARSENAL &nbsp; / &nbsp; Справочник</div>
+    <h1>Сравнение<span>.</span></h1>
+    <p class="intro">Учебная коллекция. Названия и характеристики условные, иллюстрации не в масштабе.</p>
+    <noscript>Для работы справочника включите JavaScript.</noscript>
+    <div class="row spread">
+        <label><input id="diff" type="checkbox"> Только различия</label>
+        <button id="clear">Очистить список</button>
+      </div>
+      <div id="pickers"></div>
+      <p id="hint" role="status"></p>
+      <div id="table"></div>
+      <a class="back" href="catalog.html">← Вернуться в каталог</a>
+    <div id="notice" role="status"></div>
+    <footer class="row">
+      <a href="index.html#products">Карабины</a>
+      <a href="index.html#magazines">Обоймы</a>
+      <a href="index.html#accessories">Обвесы</a>
+      <a href="index.html#catalog">Поиск на главной ↗</a>
+    </footer>
+  </main>
+  <script src="js/validation.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/collection.js"></script>
+</body>
+</html>

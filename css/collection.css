@@ -1,0 +1,261 @@
+/* Справочник и сравнение */
+:root {
+  color-scheme: dark;
+  --orange: #ff802d;
+  --edge: #333338;
+}
+body {font-family:Arial,sans-serif}
+.bar,.collection {
+  width:min(90%,1330px);
+  margin:auto;
+}
+.bar,.bar nav,.row,.controls,.tray:not([hidden]),.collection label,dl div {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.bar,.spread,.tray,dl div {justify-content:space-between}
+.bar {
+  min-height:88px;
+  border-bottom:1px solid var(--edge);
+}
+.bar nav {gap:28px;font-size:15px}
+.bar nav a,.collection a {color:#ccc;text-decoration:none}
+.bar nav a:hover,.bar nav [aria-current],.collection a:hover,.collection button:hover,.collection h1 span,.eyebrow {
+  color:var(--orange);
+}
+.bar b {
+  display:inline-block;
+  padding:1px 7px;
+  border-radius:6px;
+  background:#ff802d22;
+  color:var(--orange);
+}
+.collection {padding:58px 0 26px}
+.eyebrow {
+  font-size:11px;
+  letter-spacing:2.4px;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+.collection h1,.collection h2 {
+  letter-spacing:-.05em;
+  line-height:1.05;
+  margin:12px 0;
+}
+.collection h1 {font-size:clamp(42px,5.5vw,76px)}
+.collection h2 {font-size:32px}
+.collection p,#found,dt {
+  color:#b4b4bc;
+  font-size:15px;
+}
+.intro {margin:16px 0 30px}
+.collection button,.collection label {
+  font-size:14px;
+  min-height:44px;
+  color:#e5e5eb;
+  cursor:pointer;
+}
+.collection button:disabled {opacity:.5;cursor:default}
+.collection .action,.bar .action {
+  background:var(--orange);
+  color:#15120f;
+  font-size:14px;
+  border-radius:8px;
+  font-weight:bold;
+  padding:12px 18px;
+  text-align:center;
+}
+.action:hover,.collection a.action:hover {background:#ffa66a;color:black}
+.collection select,.collection input[type=search],#groups button {
+  background:#17171a;
+  border:1px solid var(--edge);
+  border-radius:8px;
+  padding:13px 16px;
+  font-size:15px;
+  min-width:0;
+  color:white;
+}
+.collection select {cursor:pointer}
+.collection input[type=search] {flex:1}
+.collection input[type=checkbox] {
+  width:18px;
+  height:18px;
+  accent-color:var(--orange);
+}
+#groups {margin:18px 0 6px;flex-wrap:wrap;gap:8px}
+#groups button {padding:9px 18px;border-radius:30px;font-size:14px}
+#groups button[aria-pressed=true],#groups button:hover {
+  border-color:var(--orange);
+  color:#ff994e;
+  background:#291c14;
+}
+#cards,#pickers {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  margin:16px 0 30px;
+}
+#cards article,.collection dialog,#table table {
+  border:1px solid var(--edge);
+  border-radius:14px;
+  overflow:hidden;
+  background:#161619;
+  color:white;
+}
+#cards article:has(:checked) {border-color:var(--orange)}
+.art {
+  position:relative;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(#ffffff12 1px,transparent 1px) 0 0/15px 15px,linear-gradient(135deg,#313237,#191a1d);
+  padding:11% 6%;
+}
+.art span {
+  position:absolute;
+  left:18px;
+  top:14px;
+  font:13px monospace;
+  color:#b4b5bc;
+}
+.art svg {
+  width:100%;
+  transform:rotate(-11deg);
+  filter:drop-shadow(0 10px 6px #0008);
+  transition:transform .4s;
+}
+.art .steel {fill:#bec2c9}
+article:hover svg {transform:rotate(-6deg) scale(1.06)}
+.info {padding:24px}
+.info .row {
+  margin-top:20px;
+  padding-top:12px;
+  border-top:1px solid var(--edge);
+}
+.info button {color:var(--orange)}
+.tray {
+  position:sticky;
+  bottom:14px;
+  background:#232327f5;
+  border:1px solid #59412f;
+  border-radius:12px;
+  padding:10px 16px;
+  box-shadow:0 12px 30px #0009;
+}
+.collection footer {
+  background:none;
+  padding:26px 0;
+  margin-top:40px;
+  border-top:1px solid var(--edge);
+  flex-wrap:wrap;
+  gap:26px;
+  font-size:14px;
+}
+.collection dialog {
+  margin:auto;
+  width:min(94%,460px);
+  max-height:90dvh;
+  overflow:auto;
+}
+.collection dialog::backdrop {background:#000c}
+.collection .exit {
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:#111;
+  width:44px;
+  border-radius:50%;
+  font-size:25px;
+}
+dl div {padding:12px 0;border-top:1px solid var(--edge)}
+dd {text-align:right}
+#notice:not(:empty) {
+  position:fixed;
+  bottom:100px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#fbe4d1;
+  color:#141416;
+  padding:16px;
+  border-radius:10px;
+  width:min(90%,415px);
+}
+/* Сравнение */
+#table table {
+  width:100%;
+  table-layout:fixed;
+  border-spacing:0;
+  margin:24px 0;
+}
+#table th,#table td {
+  padding:18px;
+  text-align:left;
+  border-bottom:1px solid var(--edge);
+  overflow-wrap:anywhere;
+}
+#table th:first-child {color:#bdbec4;font-weight:400}
+#table .art {border-radius:10px;margin-bottom:14px}
+.different th {box-shadow:inset 3px 0 var(--orange)}
+#hint {color:var(--orange)}
+.back {display:inline-block;margin-top:24px}
+:focus-visible {outline:2px solid var(--orange);outline-offset:3px}
+@media(max-width:980px) {
+  #cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bar nav {gap:16px}
+  .bar {flex-wrap:wrap;padding:16px 0}
+}
+@media(max-width:760px) {
+  .bar nav {order:3;width:100%;justify-content:space-between;font-size:14px}
+  .bar .action {padding:12px 9px;font-size:13px}
+  .bar .brand-subtitle {display:none}
+  .bar .brand-title {font-size:18px}
+  .bar .brand-logo {gap:6px}
+  #pickers {grid-template-columns:1fr;gap:8px}
+  .collection {padding-top:32px}
+  #table tr {display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+  #table th:first-child {grid-column:1/-1;font-size:13px;padding-bottom:3px;border:none}
+  #table th,#table td {padding:10px 6px;font-size:14px}
+  #table thead,#table tbody,#table table {display:block}
+}
+@media(max-width:650px) {
+  #cards {grid-template-columns:1fr}
+  .controls {flex-direction:column;align-items:stretch}
+  #groups button {font-size:13px;padding:8px 12px}
+  .info {padding:17px}
+  .tray {font-size:14px;padding:8px}
+  .collection footer {gap:16px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .art svg {transition:none}
+  article:hover svg {transform:rotate(-11deg)}
+}
+
+/* Фотографии оружия */
+.weapon-photo {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* Увеличение при наведении */
+article:hover .weapon-photo {
+  transform: scale(1.08);
+}
+
+/* Фотографии в таблице сравнения */
+#table .weapon-photo {
+  height: 100px;
+}
+
+/* Адаптив */
+@media (max-width: 600px) {
+  .weapon-photo {
+    height: 150px;
+  }
+
+  #table .weapon-photo {
+    height: 65px;
+  }
+}
